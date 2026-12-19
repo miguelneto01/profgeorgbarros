@@ -78,7 +78,7 @@ http.createServer((req, res) => {
     return res.end(JSON.stringify(oferta(req)));
   }
 
-  const arquivo = path.join(PUBLICO, rota === '/' ? 'index.html' : rota);
+  const arquivo = path.join(PUBLICO, rota.endsWith('/') ? path.join(rota, 'index.html') : rota);
   if (!arquivo.startsWith(PUBLICO + path.sep) || rota.includes('\0')) return naoEncontrado(res);
 
   fs.stat(arquivo, (erro, info) => {
