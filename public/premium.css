@@ -227,3 +227,27 @@ h1,h2,h3{font-family:var(--titulo);color:#fff;margin:0;line-height:1}
   .frase-texto .pal{opacity:1}
   html{scroll-behavior:auto}
 }
+
+/* calculadoras */
+.calc{padding:clamp(70px,10vw,140px) var(--lado);background:var(--navy)}
+.abas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.abas button{min-height:48px;padding:10px 24px;border:2px solid #ffffff59;border-radius:999px;background:transparent;color:#fff;font:700 1rem var(--corpo);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.abas button:hover{border-color:var(--or)}
+.abas button[aria-selected="true"]{background:#fff;border-color:#fff;color:var(--ink)}
+.painel{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden}
+.painel[hidden]{display:none}
+.campos{display:grid;gap:24px;align-content:start;padding:clamp(24px,3.4vw,48px);background:#fff;color:var(--tinta)}
+.campos label{display:block;font-weight:700}
+.campos label output{float:right;color:#b33f0c}
+.campos input,.campos select{display:block;width:100%;margin-top:8px}
+.campos input[type=number],.campos select{padding:14px;border:2px solid #10233d33;border-radius:12px;background:#fff;color:var(--tinta);font:inherit;font-size:1.1rem}
+.campos input[type=number]:focus,.campos select:focus{border-color:var(--or);outline:none}
+.campos input[type=range]{accent-color:var(--or);height:30px}
+.resultado{padding:clamp(24px,3.4vw,48px);background:var(--or);color:var(--ink)}
+.resultado p{margin:0 0 10px}
+.resultado .grande{display:block;margin:0 0 18px;font:800 clamp(2.4rem,5.4vw,4.8rem)/1 var(--titulo);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.medidor{position:relative;height:18px;margin:20px 0;border-radius:9px;background:#06182f40;overflow:hidden}
+.medidor i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)}
+.medidor::after{content:'';position:absolute;top:0;bottom:0;left:var(--marca,100%);width:3px;background:#fff}
+.resultado code{display:block;margin-top:14px;padding-top:14px;border-top:2px solid #06182f55;font:500 .88rem/1.5 var(--corpo)}
+@media (max-width:980px){.painel{grid-template-columns:1fr}}

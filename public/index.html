@@ -82,6 +82,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="premium.css">
+<link rel="alternate" media="only screen and (max-width: 640px)" href="https://profgeorgbarros.vercel.app/m/">
+<script>
+/* celulares vão para a versão feita para tela pequena; ?completo=1 mantém esta página */
+try{if(location.search.indexOf("completo")>-1)sessionStorage.setItem("completo","1");if(matchMedia("(max-width:640px)").matches&&!sessionStorage.getItem("completo"))location.replace("/m/"+location.hash)}catch(e){}
+</script>
+
 </head>
 <body>
 <div class="barra" aria-hidden="true"><i id="lido"></i></div>
@@ -94,7 +100,7 @@
 <header class="topo" id="topo">
   <a class="logo" href="#inicio" aria-label="Professor Georg Barros"><img src="assets/logo-branca.png" width="263" height="72" alt="Professor Georg Barros"></a>
   <nav aria-label="Seções">
-    <a href="#cursos">Cursos</a><a href="#professor">Professor</a><a href="#alunos">Alunos</a><a href="#duvidas">Dúvidas</a>
+    <a href="#cursos">Cursos</a><a href="#calculadoras">Calculadoras</a><a href="#professor">Professor</a><a href="#alunos">Alunos</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn btn-or mini" href="#cursos" data-mag>Garantir pré-venda</a>
 </header>
@@ -178,6 +184,61 @@
     <li data-r><b>3</b><h3>Receba o acesso</h3><p>MEI em 10/01/2027 e Simples Nacional em 20/01/2027.</p></li>
     <li data-r><b>4</b><h3>Estude e aplique</h3><p>Aulas gravadas, materiais de apoio e bônus para a sua rotina.</p></li>
   </ol>
+</section>
+
+<section class="calc" id="calculadoras">
+  <header class="sec-cab" data-r>
+    <h2>Faça as contas aqui mesmo.</h2>
+    <p>Três ferramentas no estilo do que você vê no curso. Mude os valores e acompanhe. São estimativas educativas: confira sempre a legislação vigente.</p>
+  </header>
+  <div class="abas" role="tablist" aria-label="Calculadoras">
+    <button type="button" role="tab" id="aba-fator" aria-controls="p-fator" aria-selected="true">Fator R</button>
+    <button type="button" role="tab" id="aba-mei" aria-controls="p-mei" aria-selected="false" tabindex="-1">Limite do MEI</button>
+    <button type="button" role="tab" id="aba-plano" aria-controls="p-plano" aria-selected="false" tabindex="-1">Plano de estudo</button>
+  </div>
+
+  <div class="painel" id="p-fator" role="tabpanel" aria-labelledby="aba-fator">
+    <form class="campos">
+      <label>Receita dos últimos 12 meses (R$)<input type="number" id="fr" value="360000" min="0" step="10000"></label>
+      <label>Folha dos últimos 12 meses (R$)<input type="number" id="ff" value="100800" min="0" step="5000"></label>
+      <label>Faturamento do mês (R$)<input type="number" id="fm" value="30000" min="0" step="1000"></label>
+    </form>
+    <div class="resultado">
+      <p>Guia estimada do mês</p><output class="grande" id="fdas"></output>
+      <p>Fator R: <b id="ffat"></b>. Enquadramento: <b id="fanx"></b>, com alíquota efetiva de <b id="fef"></b>.</p>
+      <div class="medidor" aria-hidden="true" style="--marca:70%"><i id="fmed"></i></div>
+      <p id="fcomp"></p>
+      <code id="ffor">Fator R = folha ÷ receita (12 meses). Com 28% ou mais: Anexo III.</code>
+    </div>
+  </div>
+
+  <div class="painel" id="p-mei" role="tabpanel" aria-labelledby="aba-mei" hidden>
+    <form class="campos">
+      <label>Faturamento acumulado no ano (R$)<input type="number" id="mf" value="52000" min="0" step="1000"></label>
+      <label>Meses de atividade no ano <output data-para="mn"></output><input type="range" id="mn" value="8" min="1" max="12"></label>
+    </form>
+    <div class="resultado">
+      <p>Situação do limite</p><output class="grande" id="msit"></output>
+      <p id="mdet"></p>
+      <div class="medidor" aria-hidden="true" style="--marca:83.3%"><i id="mmed"></i></div>
+      <code id="mfor"></code>
+    </div>
+  </div>
+
+  <div class="painel" id="p-plano" role="tabpanel" aria-labelledby="aba-plano" hidden>
+    <form class="campos">
+      <label>Curso
+        <select id="ec"><option value="30">Especialista em MEI (30h)</option><option value="40">Simples Nacional (40h)</option></select></label>
+      <label>Minutos por dia <output data-para="em"></output><input type="range" id="em" value="60" min="20" max="240" step="10"></label>
+      <label>Dias por semana <output data-para="ed"></output><input type="range" id="ed" value="5" min="1" max="7"></label>
+    </form>
+    <div class="resultado">
+      <p>Para assistir todas as aulas</p><output class="grande" id="es"></output>
+      <p>Previsão de término: <b id="edt"></b></p>
+      <p>Você dedicaria cerca de <b id="ehs"></b> por semana.</p>
+      <code id="epf"></code>
+    </div>
+  </div>
 </section>
 
 <section class="prof" id="professor">
