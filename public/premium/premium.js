@@ -86,14 +86,8 @@ trilho.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') ret
 addEventListener('pointermove', e => { if (arrasta) trilho.scrollLeft = s0 - (e.clientX - x0); });
 addEventListener('pointerup', () => { if (!arrasta) return; arrasta = false; trilho.classList.remove('arrasta'); });
 
-/* cursor e botões magnéticos (só com mouse) */
+/* botões magnéticos (só com mouse) */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !semMov) {
-  const c = $('.cursor');
-  document.body.classList.add('com-cursor');
-  let cx = 0, cy = 0, tx = 0, ty = 0;
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; c.style.opacity = 1; }, { passive: true });
-  (function anda() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(anda); })();
-  document.addEventListener('pointerover', e => c.classList.toggle('sobre', !!e.target.closest('a,button,summary,.dep')));
   document.addEventListener('pointermove', e => {
     const b = e.target.closest?.('[data-mag]');
     if (!b) return;
