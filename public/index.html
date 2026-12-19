@@ -71,8 +71,7 @@
         { "@type": "Question", "name": "O conteúdo está atualizado com a legislação vigente?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Um dos diferenciais dos cursos é o cuidado com a atualização do conteúdo e com a aplicação prática da legislação." } },
         { "@type": "Question", "name": "Como funciona a pré-venda?", "acceptedAnswer": { "@type": "Answer", "text": "Você garante sua vaga com valor promocional e recebe o acesso na data de lançamento: 10/01/2027 para Especialista em MEI e 20/01/2027 para Simples Nacional: Teoria e Prática." } },
         { "@type": "Question", "name": "Terei acesso por quanto tempo?", "acceptedAnswer": { "@type": "Answer", "text": "Cada curso dá direito a 1 ano de acesso às aulas gravadas." } },
-        { "@type": "Question", "name": "Existe garantia?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você conta com 7 dias de garantia de reembolso, observando os direitos legais do consumidor." } },
-        { "@type": "Question", "name": "Como funciona o prazo do desconto desta página?", "acceptedAnswer": { "@type": "Answer", "text": "O desconto vale até as 23h59 do dia seguinte à sua primeira visita. O prazo é ligado ao seu endereço IP e não recomeça quando a página é recarregada." } }
+        { "@type": "Question", "name": "Existe garantia?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você conta com 7 dias de garantia de reembolso, observando os direitos legais do consumidor." } }
       ]
     }
   ]
@@ -81,532 +80,171 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,700..800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="efeitos.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="premium.css">
 </head>
 <body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="progresso" aria-hidden="true"><i id="barraLeitura"></i></div>
+<div class="barra" aria-hidden="true"><i id="lido"></i></div>
 
-<div class="faixa">
-  <p><span data-estado="ativa">Pré-venda: seu valor especial termina em</span><span data-estado="expirada" hidden>O prazo do valor de pré-venda terminou</span></p>
-  <div class="relogio" data-relogio role="timer" aria-label="Tempo restante do valor de pré-venda"></div>
-  <a href="#oferta">Ver cursos</a>
+<div class="aviso" role="status">
+  <span>Pré-venda aberta até 30/12/2026</span>
+  <b class="tempo" id="tempo" role="timer" aria-label="Tempo restante da pré-venda">-- d : -- h : -- min : -- s</b>
 </div>
 
-<header class="topo">
-  <a class="marca" href="#conteudo"><img src="assets/logo.png" width="263" height="72" alt="Professor Georg Barros"></a>
-  <button type="button" class="abrir-menu" id="abrirMenu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><span>Menu</span></button>
-  <nav aria-label="Seções" id="menu">
-    <a href="#cursos">Cursos</a>
-    <a href="#modulos">Aulas</a>
-    <a href="#calculadoras">Calculadoras</a>
-    <a href="#professor">Professor</a>
-    <a href="#alunos">Alunos</a>
-    <a href="#duvidas">Dúvidas</a>
+<header class="topo" id="topo">
+  <a class="logo" href="#inicio" aria-label="Professor Georg Barros"><img src="assets/logo-branca.png" width="263" height="72" alt="Professor Georg Barros"></a>
+  <nav aria-label="Seções">
+    <a href="#cursos">Cursos</a><a href="#professor">Professor</a><a href="#alunos">Alunos</a><a href="#duvidas">Dúvidas</a>
   </nav>
-  <a class="botao pequeno" href="#oferta">Garantir pré-venda</a>
+  <a class="btn btn-or mini" href="#cursos" data-mag>Garantir pré-venda</a>
 </header>
 
-<main id="conteudo">
+<main id="inicio">
 
-<section class="heroi">
-  <div class="heroi-texto">
-    <h1>Conhecimento contábil sem prática é perda de dinheiro!</h1>
-    <p class="curso-nome"><b>Contabilidade na Prática</b>, com o Professor Georg Barros.</p>
-    <p>Cursos online para estudantes, recém-formados e profissionais que querem ir além da teoria contábil e focar na prática para conquistar mais clientes.</p>
-    <ul class="chips" aria-label="O que está incluído">
-      <li>Aulas gravadas</li><li>1 ano de acesso</li><li>Certificado</li><li>Garantia de 7 dias</li>
-    </ul>
-    <div class="acoes">
-      <button class="botao grande" data-comprar="mei">Quero ser Especialista em MEI</button>
-      <button class="botao grande vazado" data-comprar="simples">Quero dominar o Simples Nacional</button>
+<section class="hero">
+  <div class="hero-disco" aria-hidden="true"></div>
+  <div class="hero-texto">
+    <h1><span class="linha"><span>Conhecimento</span></span> <span class="linha"><span>contábil sem</span></span> <span class="linha"><span>prática é perda</span></span> <span class="linha"><span>de dinheiro.</span></span></h1>
+    <p class="hero-sub">Aprenda a contabilidade do dia a dia do escritório com o <b>Professor Georg Barros</b>. Dois cursos online para ir além da teoria e conquistar mais clientes.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-or" href="#cursos" data-mag>Ver os dois cursos</a>
+      <a class="btn btn-linha" href="#professor" data-mag>Conhecer o professor</a>
     </div>
-    <p class="nota"><span data-icon="escudo"></span> 7 dias para pedir reembolso</p>
+    <ul class="hero-chips"><li>Aulas gravadas</li><li>1 ano de acesso</li><li>Certificado</li><li>7 dias de garantia</li></ul>
   </div>
-  <div class="heroi-arte">
-    <div class="disco" aria-hidden="true"></div>
-    <picture><source srcset="assets/prof-notebook.webp" type="image/webp"><img class="heroi-foto" src="assets/prof-notebook.png" width="598" height="772" alt="Professor Georg Barros sorrindo com um notebook na mão" fetchpriority="high"></picture>
-    <div class="razonete" aria-hidden="true">
-      <strong>Razonete: Caixa</strong>
-      <div class="razonete-cab"><span>Débito</span><span>Crédito</span></div>
-      <div class="razonete-corpo"><ul id="lancD"></ul><ul id="lancC"></ul></div>
-      <p>Saldo <output id="saldo">R$ 0</output></p>
-    </div>
-  </div>
+  <figure class="hero-foto">
+    <picture><source srcset="assets/prof-notebook.webp" type="image/webp"><img src="assets/prof-notebook.png" width="598" height="772" alt="Professor Georg Barros sorrindo com um notebook na mão" fetchpriority="high"></picture>
+    <figcaption class="flutua f1"><b>20</b> anos de contabilidade</figcaption>
+    <figcaption class="flutua f2"><b>+600</b> MEIs atendidos</figcaption>
+  </figure>
 </section>
 
-<ul class="numeros" aria-label="Experiência do professor">
-  <li><strong data-contar="20">20</strong> <span>anos de experiência contábil</span></li>
-  <li><strong data-contar="8">8</strong> <span>anos como professor</span></li>
-  <li><strong data-contar="400" data-prefixo="+">+400</strong> <span>alunos ensinados</span></li>
-  <li><strong data-contar="600" data-prefixo="+">+600</strong> <span>atendimentos a MEIs</span></li>
-</ul>
+<div class="fita" aria-hidden="true"><div><span>MEI</span><span>Simples Nacional</span><span>Fator R</span><span>DAS</span><span>Assessoria mensal</span><span>Portais do governo</span><span>Planilhas</span><span>Certificado</span><span>MEI</span><span>Simples Nacional</span><span>Fator R</span><span>DAS</span><span>Assessoria mensal</span><span>Portais do governo</span><span>Planilhas</span><span>Certificado</span></div></div>
 
-<div class="fitas" aria-hidden="true">
-  <p><span>MEI</span><span>Simples Nacional</span><span>Fator R</span><span>DAS</span><span>Assessoria mensal</span><span>Legislação aplicada</span><span>Portais do governo</span><span>Planilhas</span><span>Certificado</span><span>Prática de escritório</span><span>MEI</span><span>Simples Nacional</span><span>Fator R</span><span>DAS</span><span>Assessoria mensal</span><span>Legislação aplicada</span><span>Portais do governo</span><span>Planilhas</span><span>Certificado</span><span>Prática de escritório</span><span>MEI</span><span>Simples Nacional</span><span>Fator R</span><span>DAS</span><span>Assessoria mensal</span><span>Legislação aplicada</span><span>Portais do governo</span><span>Planilhas</span><span>Certificado</span><span>Prática de escritório</span></p>
-  <p><span>Prática de escritório</span><span>Certificado</span><span>Planilhas</span><span>Portais do governo</span><span>Legislação aplicada</span><span>Assessoria mensal</span><span>DAS</span><span>Fator R</span><span>Simples Nacional</span><span>MEI</span><span>Prática de escritório</span><span>Certificado</span><span>Planilhas</span><span>Portais do governo</span><span>Legislação aplicada</span><span>Assessoria mensal</span><span>DAS</span><span>Fator R</span><span>Simples Nacional</span><span>MEI</span><span>Prática de escritório</span><span>Certificado</span><span>Planilhas</span><span>Portais do governo</span><span>Legislação aplicada</span><span>Assessoria mensal</span><span>DAS</span><span>Fator R</span><span>Simples Nacional</span><span>MEI</span></p>
-</div>
+<section class="frase" id="frase">
+  <p class="frase-texto" id="fraseTexto">A teoria sozinha não prepara você para a rotina de um escritório contábil. Aqui você aprende o que acontece de verdade e transforma conhecimento em renda.</p>
+</section>
 
-<section class="bloco gelo dores">
-  <h2>A teoria sozinha não prepara você para a prática contábil</h2>
+<section class="numeros" aria-label="Experiência do professor">
   <ul>
-    <li><span data-icon="livro"></span><div><h3>Muita teoria e pouca prática</h3><p>Você aprende conceitos na faculdade, mas ainda não domina o que acontece de verdade dentro de um escritório contábil.</p></div></li>
-    <li><span data-icon="balanca"></span><div><h3>Insegurança para executar rotinas</h3><p>Falta confiança para lidar com obrigações fiscais, contábeis e trabalhistas sem depender o tempo todo de alguém.</p></div></li>
-    <li><span data-icon="grafico"></span><div><h3>Dificuldade para crescer na carreira</h3><p>Sem vivência prática, fica mais difícil conseguir oportunidades, aumentar a remuneração ou abrir o próprio negócio contábil.</p></div></li>
+    <li data-r><b data-conta="20">20</b><span>anos de experiência contábil</span></li>
+    <li data-r><b data-conta="8">8</b><span>anos como professor</span></li>
+    <li data-r><b data-conta="400" data-pre="+">+400</b><span>alunos ensinados</span></li>
+    <li data-r><b data-conta="15" data-pre="+">+15</b><span>cursos ministrados</span></li>
   </ul>
 </section>
 
-<section class="historia" id="balanco" aria-labelledby="tituloHistoria">
-  <div class="historia-palco">
-    <div class="historia-texto">
-      <h2 id="tituloHistoria">Role a página e veja o balanço se montar</h2>
-      <ol class="passos-balanco">
-        <li><h3>A empresa ainda está vazia</h3><p>Cada lançamento a partir daqui mexe em pelo menos duas contas.</p></li>
-        <li><h3>Os sócios entram com R$ 50.000</h3><p>Entra dinheiro no Caixa e nasce o Capital Social.</p></li>
-        <li><h3>Compra a prazo: R$ 20.000</h3><p>O Estoque aumenta e surge a dívida com Fornecedores.</p></li>
-        <li><h3>Móveis à vista: R$ 15.000</h3><p>Troca dentro do ativo: sai do Caixa e entra no Imobilizado.</p></li>
-        <li><h3>Venda à vista por R$ 18.000</h3><p>A mercadoria custou R$ 10.000. O resultado de R$ 8.000 aumenta o patrimônio líquido. Exemplo sem tributos.</p></li>
-        <li class="atual"><h3>Pagamento de R$ 12.000 ao fornecedor</h3><p>Caixa e Fornecedores diminuem juntos. O balanço continua fechando.</p></li>
-      </ol>
-      <div class="pontos" aria-label="Ir para um lançamento">
-        <button type="button" aria-label="Início"></button><button type="button" aria-label="Capital"></button><button type="button" aria-label="Compra a prazo"></button><button type="button" aria-label="Móveis"></button><button type="button" aria-label="Venda"></button><button type="button" aria-label="Pagamento"></button>
-      </div>
-    </div>
-    <div class="balanco">
-      <p class="balanco-nome">Balanço patrimonial</p>
-      <div class="balanco-lados">
-        <div>
-          <h4>Ativo</h4>
-          <ul><li><span>Caixa</span><output id="b-caixa">R$ 41.000</output></li><li><span>Estoques</span><output id="b-estoques">R$ 10.000</output></li><li><span>Imobilizado</span><output id="b-imobilizado">R$ 15.000</output></li></ul>
-        </div>
-        <div>
-          <h4>Passivo + PL</h4>
-          <ul><li><span>Fornecedores</span><output id="b-fornecedores">R$ 8.000</output></li><li><span>Capital Social</span><output id="b-capital">R$ 50.000</output></li><li><span>Resultado</span><output id="b-resultado">R$ 8.000</output></li></ul>
-        </div>
-      </div>
-      <div class="balanco-total"><output id="b-ativo">R$ 66.000</output><span class="igual" id="selo">=</span><output id="b-passivo">R$ 66.000</output></div>
-      <p class="fecha">Os dois lados fecham</p>
-    </div>
-  </div>
-</section>
-
-<section class="bloco cursos" id="cursos">
-  <h2>Dois cursos para transformar conhecimento em competência profissional</h2>
-  <p class="intro">Sem enrolação: conteúdo direto, atualizado e explicado de forma simples para aplicar na vida real.</p>
-  <div class="cursos-dois">
-    <article class="curso-dest">
-      <h3>Especialista em MEI</h3>
-      <p>Aprenda, de forma prática, as rotinas mais importantes para atender o Microempreendedor Individual com mais segurança e clareza.</p>
-      <ul class="marcados">
-        <li><span data-icon="check"></span> 30 horas de conteúdo gravado</li>
-        <li><span data-icon="check"></span> 1 ano de acesso e certificado</li>
-        <li><span data-icon="check"></span> Foco em assessoria mensal e prática profissional</li>
+<section class="cursos" id="cursos">
+  <header class="sec-cab" data-r>
+    <h2>Dois cursos.<br>Uma meta: prática.</h2>
+    <p>Pré-venda com valor especial. Você recebe o acesso na data de lançamento de cada curso.</p>
+  </header>
+  <div class="capas">
+    <article class="capa capa-mei" data-r>
+      <p class="capa-data">Liberado em 10/01/2027</p>
+      <h3>Especialista em <em>MEI</em></h3>
+      <p class="capa-desc">Rotinas essenciais para atender o Microempreendedor Individual com segurança e clareza, com foco em assessoria mensal.</p>
+      <ul>
+        <li>30 horas de aulas gravadas</li>
+        <li>1 ano de acesso e certificado</li>
+        <li>Bônus: IA para a assessoria mensal do MEI</li>
+        <li>Bônus: planilha de controle de faturamento</li>
       </ul>
-      <p class="data-lanc"><span data-icon="calendario"></span> Acesso liberado em 10/01/2027</p>
-      <button class="botao" data-comprar="mei">Quero ser Especialista em MEI</button>
+      <div class="capa-preco"><s>R$ 200,00</s><b>R$ 99,90</b><span>à vista ou em até 3x</span></div>
+      <a class="btn btn-or" href="https://pay.cakto.com.br/g3f52ub_1391058" target="_blank" rel="noopener" data-mag>Quero ser Especialista em MEI</a>
     </article>
-    <article class="curso-dest">
-      <h3>Simples Nacional: Teoria e Prática</h3>
-      <p>Entenda a lógica do regime, tire dúvidas recorrentes e aplique o conhecimento no atendimento ao cliente e na rotina do escritório.</p>
-      <ul class="marcados">
-        <li><span data-icon="check"></span> 40 horas de conteúdo gravado</li>
-        <li><span data-icon="check"></span> 1 ano de acesso e certificado</li>
-        <li><span data-icon="check"></span> Bônus com IA e planilha de Fator R</li>
+    <article class="capa capa-simples" data-r>
+      <p class="capa-data">Liberado em 20/01/2027</p>
+      <h3>Simples Nacional <em>na prática</em></h3>
+      <p class="capa-desc">Entenda a lógica do regime, tire as dúvidas recorrentes e aplique no atendimento ao cliente e na rotina do escritório.</p>
+      <ul>
+        <li>40 horas de aulas gravadas</li>
+        <li>1 ano de acesso e certificado</li>
+        <li>Bônus: IA para tirar dúvidas do Simples</li>
+        <li>Bônus: planilha de controle do Fator R</li>
       </ul>
-      <p class="data-lanc"><span data-icon="calendario"></span> Acesso liberado em 20/01/2027</p>
-      <button class="botao" data-comprar="simples">Quero dominar o Simples Nacional</button>
+      <div class="capa-preco"><s>R$ 400,00</s><b>R$ 199,90</b><span>à vista ou em até 5x</span></div>
+      <a class="btn btn-claro" href="https://pay.cakto.com.br/4b28fa5_1391070" target="_blank" rel="noopener" data-mag>Quero dominar o Simples Nacional</a>
     </article>
   </div>
+  <p class="garantia" data-r>Garantia de 7 dias, observando os direitos legais do consumidor.</p>
 </section>
 
-<section class="bloco gelo metodo" id="metodo">
-  <h2>Do primeiro clique à prática na sua rotina</h2>
-  <ol class="etapas" id="etapas">
-    <li><span data-icon="alvo"></span><h3>Escolha o curso</h3><p>Veja qual tema faz mais sentido para o seu momento profissional e clique no botão de compra.</p></li>
-    <li><span data-icon="cadeado"></span><h3>Garanta a pré-venda</h3><p>Você compra com o valor promocional e assegura sua vaga antes do fim da condição especial.</p></li>
-    <li><span data-icon="calendario"></span><h3>Receba o acesso no lançamento</h3><p>MEI liberado em 10/01/2027 e Simples Nacional em 20/01/2027.</p></li>
-    <li><span data-icon="play"></span><h3>Estude e aplique</h3><p>Aulas gravadas, materiais complementares e bônus práticos para levar para a sua rotina.</p></li>
+<section class="metodo" id="metodo">
+  <header class="sec-cab" data-r><h2>Do clique à prática em quatro passos</h2></header>
+  <ol>
+    <li data-r><b>1</b><h3>Escolha o curso</h3><p>Veja qual tema faz mais sentido para o seu momento profissional.</p></li>
+    <li data-r><b>2</b><h3>Garanta a pré-venda</h3><p>Compre com valor promocional e assegure a sua vaga.</p></li>
+    <li data-r><b>3</b><h3>Receba o acesso</h3><p>MEI em 10/01/2027 e Simples Nacional em 20/01/2027.</p></li>
+    <li data-r><b>4</b><h3>Estude e aplique</h3><p>Aulas gravadas, materiais de apoio e bônus para a sua rotina.</p></li>
   </ol>
 </section>
 
-<section class="bloco explorar" id="modulos">
-  <div class="explorar-topo">
-    <div>
-      <h2>Explore os temas por dentro</h2>
-      <p>Uma amostra de como os assuntos podem se organizar. Escolha um bloco e toque em um tema para ver o que ele traz.</p>
-      <p class="aviso-demo">Programa ilustrativo. A grade oficial é a que o professor divulgar para cada curso.</p>
-    </div>
-    <label class="busca"><span>Procurar um tema</span>
-      <input type="search" id="buscaAula" placeholder="Ex.: Fator R" autocomplete="off"></label>
-  </div>
-  <div class="explorar-corpo">
-    <div class="lista-modulos" id="listaModulos" aria-label="Blocos de temas">
-      <button type="button" data-modulo="m1" aria-pressed="true"><b>1</b><span>MEI: o ponto de partida<small>Especialista em MEI · 6 temas</small></span></button>
-      <button type="button" data-modulo="m2" aria-pressed="false"><b>2</b><span>MEI: rotina mensal e anual<small>Especialista em MEI · 6 temas</small></span></button>
-      <button type="button" data-modulo="m3" aria-pressed="false"><b>3</b><span>MEI: assessoria e clientes<small>Especialista em MEI · 6 temas</small></span></button>
-      <button type="button" data-modulo="m4" aria-pressed="false"><b>4</b><span>Simples: a lógica do regime<small>Simples Nacional · 6 temas</small></span></button>
-      <button type="button" data-modulo="m5" aria-pressed="false"><b>5</b><span>Simples: Fator R e apuração<small>Simples Nacional · 6 temas</small></span></button>
-      <button type="button" data-modulo="m6" aria-pressed="false"><b>6</b><span>Simples: sistemas e atendimento<small>Simples Nacional · 6 temas</small></span></button>
-    </div>
-    <div class="aulas">
-      <section class="modulo" id="m1" aria-labelledby="h-m1">
-        <h3 id="h-m1">Bloco 1: MEI, o ponto de partida</h3>
-        <p class="tema">Entender quem é o cliente</p>
-        <details class="aula"><summary><span class="aula-titulo">O que é o MEI e quem pode ser</span></summary><p>Conceito, requisitos e vantagens do Microempreendedor Individual.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Limite de faturamento</span></summary><p>O limite anual, a regra proporcional no ano de abertura e os efeitos de ultrapassar.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Atividades permitidas</span></summary><p>Como consultar as ocupações e os códigos de atividade que o MEI pode exercer.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Portal do Empreendedor</span></summary><p>Passeio prático pelo portal usado no dia a dia do atendimento.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Abertura e formalização</span></summary><p>Passo a passo do registro e dos documentos que o cliente recebe.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Desenquadramento e reenquadramento</span></summary><p>Quando o MEI deixa de poder ser MEI e o que fazer em cada caso.</p></details>
-      </section>
-      <section class="modulo" id="m2" aria-labelledby="h-m2">
-        <h3 id="h-m2">Bloco 2: MEI, rotina mensal e anual</h3>
-        <p class="tema">O que se repete todo mês</p>
-        <details class="aula"><summary><span class="aula-titulo">Guia DAS e vencimentos</span></summary><p>Como gerar, conferir e acompanhar o pagamento mensal.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Controle de faturamento</span></summary><p>Relatório mensal de receitas e como manter a organização do cliente.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Declaração anual</span></summary><p>Como fazer e entregar a declaração anual do MEI no prazo.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Emissão de notas fiscais</span></summary><p>Quando o MEI precisa emitir nota e como orientar o cliente.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">MEI com funcionário</span></summary><p>Regras e obrigações de quem contrata um empregado.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Débitos e parcelamento</span></summary><p>Como consultar pendências e regularizar a situação do cliente.</p></details>
-      </section>
-      <section class="modulo" id="m3" aria-labelledby="h-m3">
-        <h3 id="h-m3">Bloco 3: MEI, assessoria e clientes</h3>
-        <p class="tema">Da rotina à renda</p>
-        <details class="aula"><summary><span class="aula-titulo">Montando a assessoria mensal</span></summary><p>O que entregar todo mês e como organizar o atendimento.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">IA na assessoria do MEI</span></summary><p>Como usar inteligência artificial para ganhar tempo no atendimento.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Planilha de controle de faturamento</span></summary><p>Uso da planilha de bônus para acompanhar o faturamento do cliente.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Atendimento ao cliente</span></summary><p>Linguagem simples para explicar impostos a quem não é da área.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Quanto cobrar</span></summary><p>Como pensar no valor da sua assessoria e apresentar a proposta.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Conquistando os primeiros clientes</span></summary><p>Caminhos para divulgar seu trabalho e fechar atendimentos.</p></details>
-      </section>
-      <section class="modulo" id="m4" aria-labelledby="h-m4">
-        <h3 id="h-m4">Bloco 4: Simples Nacional, a lógica do regime</h3>
-        <p class="tema">Entender antes de calcular</p>
-        <details class="aula"><summary><span class="aula-titulo">O que é o Simples Nacional</span></summary><p>Como o regime unifica tributos e por que ele atrai tantas empresas.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Quem pode optar</span></summary><p>Requisitos, vedações e prazos de opção.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Anexos e faixas de receita</span></summary><p>Como cada atividade se encaixa em um anexo e em uma faixa.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Receita bruta dos últimos 12 meses</span></summary><p>Como apurar a base que define a faixa de cada mês.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Alíquota efetiva e DAS</span></summary><p>Cálculo passo a passo com exemplos.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Sublimites e retenções</span></summary><p>Quando os limites estaduais e as retenções mudam a conta.</p></details>
-      </section>
-      <section class="modulo" id="m5" aria-labelledby="h-m5">
-        <h3 id="h-m5">Bloco 5: Simples Nacional, Fator R e apuração</h3>
-        <p class="tema">Onde o planejamento aparece</p>
-        <details class="aula"><summary><span class="aula-titulo">O que é o Fator R</span></summary><p>A relação entre folha e receita e o efeito na escolha do anexo.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Planilha de controle do Fator R</span></summary><p>Uso da planilha de bônus para acompanhar o índice mês a mês.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Folha e pró-labore</span></summary><p>Como a folha entra na conta e como orientar o cliente.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Apuração mensal na prática</span></summary><p>Do faturamento do mês até a guia de pagamento.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Obrigações acessórias</span></summary><p>Declarações e prazos que acompanham a apuração.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Exclusão e desenquadramento</span></summary><p>Situações que tiram a empresa do regime e como agir.</p></details>
-      </section>
-      <section class="modulo" id="m6" aria-labelledby="h-m6">
-        <h3 id="h-m6">Bloco 6: Simples Nacional, sistemas e atendimento</h3>
-        <p class="tema">A rotina do escritório</p>
-        <details class="aula"><summary><span class="aula-titulo">Portais e sistemas na prática</span></summary><p>Demonstração dos portais governamentais usados na rotina.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">IA para tirar dúvidas do Simples</span></summary><p>Como usar a IA do bônus para pesquisar e conferir respostas.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Planejamento tributário básico</span></summary><p>Comparações simples para orientar a escolha do regime.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Estudos de caso</span></summary><p>Situações reais de atendimento resolvidas passo a passo.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Erros comuns e como evitar</span></summary><p>Os deslizes mais frequentes na rotina e como prevenir cada um.</p></details>
-        <details class="aula"><summary><span class="aula-titulo">Atendendo com segurança</span></summary><p>Como responder ao cliente com clareza, sem depender de terceiros.</p></details>
-      </section>
-      <p class="sem-aula" id="semAula" hidden>Nenhum tema da amostra tem esse termo. Tente "Fator R", "DAS" ou "assessoria".</p>
-      <p class="contagem" id="contagemAulas" role="status"></p>
-      <button class="botao marinho" data-comprar="">Escolher meu curso</button>
-    </div>
-  </div>
-</section>
-
-<section class="bloco calc" id="calculadoras">
-  <h2>Faça as contas aqui mesmo</h2>
-  <p class="intro">Três ferramentas simples, no estilo do que você vê no curso. Mude os valores e acompanhe o cálculo. São estimativas educativas: confira sempre a legislação vigente.</p>
-  <div class="abas" role="tablist" aria-label="Calculadoras">
-    <button role="tab" id="aba-fator" aria-controls="p-fator" aria-selected="true"><span data-icon="balanca"></span> Fator R</button>
-    <button role="tab" id="aba-mei" aria-controls="p-mei" aria-selected="false"><span data-icon="grafico"></span> Limite do MEI</button>
-    <button role="tab" id="aba-plano" aria-controls="p-plano" aria-selected="false"><span data-icon="calendario"></span> Plano de estudo</button>
-  </div>
-
-  <div class="painel" id="p-fator" role="tabpanel" aria-labelledby="aba-fator">
-    <form class="campos">
-      <label>Receita dos últimos 12 meses (R$)<input type="number" id="fr" value="360000" min="0" step="10000"></label>
-      <label>Folha dos últimos 12 meses (R$)<input type="number" id="ff" value="100800" min="0" step="5000"></label>
-      <label>Faturamento do mês (R$)<input type="number" id="fm" value="30000" min="0" step="1000"></label>
-    </form>
-    <div class="resultado">
-      <p>Guia estimada do mês</p><output class="grande" id="fdas"></output>
-      <p>Fator R: <b id="ffat"></b>. Enquadramento: <b id="fanx"></b>, com alíquota efetiva de <b id="fef"></b>.</p>
-      <div class="medidor" aria-hidden="true"><i id="fmed"></i></div>
-      <p id="fcomp"></p>
-      <code id="ffor"></code>
-    </div>
-  </div>
-
-  <div class="painel" id="p-mei" role="tabpanel" aria-labelledby="aba-mei" hidden>
-    <form class="campos">
-      <label>Faturamento acumulado no ano (R$)<input type="number" id="mf" value="52000" min="0" step="1000"></label>
-      <label>Meses de atividade no ano <output data-para="mn"></output><input type="range" id="mn" value="8" min="1" max="12"></label>
-    </form>
-    <div class="resultado">
-      <p>Situação do limite</p><output class="grande" id="msit"></output>
-      <p id="mdet"></p>
-      <div class="medidor" aria-hidden="true"><i id="mmed"></i></div>
-      <code id="mfor"></code>
-    </div>
-  </div>
-
-  <div class="painel" id="p-plano" role="tabpanel" aria-labelledby="aba-plano" hidden>
-    <form class="campos">
-      <label>Curso
-        <select id="ec"><option value="30">Especialista em MEI (30h)</option><option value="40">Simples Nacional (40h)</option></select></label>
-      <label>Minutos por dia <output data-para="em"></output><input type="range" id="em" value="60" min="20" max="240" step="10"></label>
-      <label>Dias por semana <output data-para="ed"></output><input type="range" id="ed" value="5" min="1" max="7"></label>
-    </form>
-    <div class="resultado">
-      <p>Para assistir todas as aulas</p><output class="grande" id="es"></output>
-      <p>Previsão de término: <b id="edt"></b></p>
-      <p>Você dedicaria cerca de <b id="ehs"></b> por semana.</p>
-      <code id="epf"></code>
-    </div>
-  </div>
-</section>
-
-<section class="bloco gelo jogo">
-  <div>
-    <h2>Teste rápido: verdadeiro ou falso?</h2>
-    <p>Cinco afirmações sobre MEI e Simples Nacional. Responda e veja a explicação.</p>
-  </div>
-  <div class="cartao-jogo">
-    <p class="jogo-placar"><span id="jogoPasso"></span><span>Acertos: <b id="jogoPontos">0</b></span></p>
-    <p class="jogo-pergunta" id="jogoPergunta" aria-live="polite"></p>
-    <div class="jogo-botoes"><button class="botao debito" data-resp="D">Verdadeiro</button><button class="botao credito" data-resp="C">Falso</button></div>
-    <p class="jogo-retorno" id="jogoRetorno" aria-live="polite"></p>
-    <button class="botao pequeno" id="jogoProximo" hidden>Próxima afirmação</button>
-  </div>
-</section>
-
-<section class="bloco beneficios" id="beneficios">
-  <h2>O que você leva além do conteúdo</h2>
-  <ul class="fatos">
-    <li><span data-icon="pasta"></span><span><b>Rotinas reais de escritório.</b> Foco no que acontece no atendimento e na operação contábil.</span></li>
-    <li><span data-icon="livro"></span><span><b>Legislação aplicada.</b> A teoria conectada ao trabalho prático, sem linguagem complicada.</span></li>
-    <li><span data-icon="grafico"></span><span><b>Sistemas e ferramentas.</b> Contato com portais e ferramentas da realidade profissional.</span></li>
-    <li><span data-icon="usuario"></span><span><b>Mais autonomia.</b> Segurança para executar atividades com menos dependência.</span></li>
-    <li><span data-icon="escudo"></span><span><b>Garantia e confiança.</b> Sete dias para avaliar a proposta com tranquilidade.</span></li>
-    <li><span data-icon="diploma"></span><span><b>Materiais de apoio.</b> E-books, apostilas, planilhas, checklists e exercícios no seu ritmo.</span></li>
-  </ul>
-</section>
-
-<section class="bloco gelo areas" id="areas">
-  <h2>Para quem são os cursos</h2>
-  <p class="intro">Se você quer sair da insegurança e dar um passo real na carreira contábil, comece por aqui.</p>
-  <ul class="faixas-area">
-    <li tabindex="0"><span data-icon="diploma"></span><h3>Estudantes</h3><p>Para ver a teoria da faculdade funcionando na rotina de um escritório.</p></li>
-    <li tabindex="0"><span data-icon="usuario"></span><h3>Recém-formados</h3><p>Para ganhar confiança nas primeiras rotinas e nos primeiros atendimentos.</p></li>
-    <li tabindex="0"><span data-icon="pasta"></span><h3>Profissionais</h3><p>Para atualizar o conhecimento e atender com mais clareza.</p></li>
-    <li tabindex="0"><span data-icon="grafico"></span><h3>Quem quer mais clientes</h3><p>Para estruturar a assessoria e abrir o próprio negócio contábil.</p></li>
-  </ul>
-</section>
-
-<section class="bloco professor" id="professor">
-  <figure class="retrato">
+<section class="prof" id="professor">
+  <div class="prof-foto" data-r>
     <picture><source srcset="assets/prof-sentado.webp" type="image/webp"><img src="assets/prof-sentado.png" width="628" height="745" loading="lazy" alt="Professor Georg Barros sentado, de camiseta preta, sorrindo"></picture>
-  </figure>
-  <div>
-    <h2>Conheça o Professor Georg Barros</h2>
-    <p class="bio">Contador, professor universitário e empreendedor contábil desde os 19 anos, com uma trajetória voltada para o ensino aplicado e a prática profissional.</p>
-    <ul class="fatos">
-      <li><span data-icon="diploma"></span> Especialista em Contabilidade Pública e Auditoria</li>
-      <li><span data-icon="diploma"></span> Especialista em Gestão e Planejamento de Tributos</li>
-      <li><span data-icon="diploma"></span> Especialista em Controladoria, Auditoria e Perícia Contábil</li>
-      <li><span data-icon="livro"></span> Mestrando em Direito Tributário</li>
-      <li><span data-icon="pasta"></span> Mais de 300 atendimentos a empresas do Simples Nacional</li>
-      <li><span data-icon="escudo"></span> CRC-CE 021482/O4</li>
+  </div>
+  <div class="prof-texto">
+    <h2 data-r>Quem ensina na prática</h2>
+    <p class="prof-lead" data-r>Contador, professor universitário e empreendedor contábil desde os 19 anos, com uma trajetória voltada para o ensino aplicado.</p>
+    <ul class="creden">
+      <li data-r>Especialista em Contabilidade Pública e Auditoria</li>
+      <li data-r>Especialista em Gestão e Planejamento de Tributos</li>
+      <li data-r>Especialista em Controladoria, Auditoria e Perícia Contábil</li>
+      <li data-r>Mestrando em Direito Tributário</li>
+      <li data-r>Mais de 300 atendimentos a empresas do Simples Nacional</li>
+      <li data-r>CRC-CE 021482/O4</li>
     </ul>
-    <p class="instituicoes-titulo">Instituições em que já lecionou</p>
-    <ul class="instituicoes"><li>UniAteneu</li><li>UniChristus</li><li>UNIRB</li><li>UNINTA</li><li>UniMB</li><li>FMH</li></ul>
-    <div class="redes">
-      <a class="botao marinho pequeno" href="https://www.instagram.com/profgeorgbarros/" target="_blank" rel="noopener"><span data-icon="instagram"></span> Instagram</a>
-      <a class="botao marinho pequeno" href="https://www.youtube.com/@profgeorgbarros" target="_blank" rel="noopener"><span data-icon="youtube"></span> YouTube</a>
-      <button class="botao pequeno" data-comprar="">Estudar com o professor</button>
+    <p class="prof-inst" data-r><span>Já lecionou em</span> UniAteneu · UniChristus · UNIRB · UNINTA · UniMB · FMH</p>
+    <div class="redes" data-r>
+      <a class="btn btn-linha mini" href="https://www.instagram.com/profgeorgbarros/" target="_blank" rel="noopener" data-mag>Instagram</a>
+      <a class="btn btn-linha mini" href="https://www.youtube.com/@profgeorgbarros" target="_blank" rel="noopener" data-mag>YouTube</a>
     </div>
   </div>
 </section>
 
-<section class="comunidade" id="comunidade">
-  <div>
-    <h2>Bônus: vídeos da comunidade no YouTube</h2>
-    <p>Quem se matricula pela promoção do final da página, dentro do prazo, também recebe acesso aos vídeos da comunidade. O link chega depois da confirmação da compra.</p>
-    <ul class="marcados">
-      <li><span data-icon="check"></span> Conteúdo extra além das aulas do curso</li>
-      <li><span data-icon="check"></span> Aulas gravadas para rever quando quiser</li>
-    </ul>
-    <div class="redes">
-      <a class="botao" href="#fim">Quero este bônus</a>
-      <a class="botao vazado" href="https://www.youtube.com/@profgeorgbarros" target="_blank" rel="noopener"><span data-icon="youtube"></span> Ver o canal</a>
-    </div>
-  </div>
-  <div class="telas-yt" aria-hidden="true">
-    <span><i data-icon="play"></i><b>Laboratório de Práticas Trabalhistas</b></span>
-    <span><i data-icon="play"></i><b>Gestão de custos: aula e exercícios</b></span>
-    <span><i data-icon="play"></i><b>Revisões de aula</b></span>
+<section class="alunos" id="alunos">
+  <header class="sec-cab" data-r>
+    <h2>Quem estudou, conta.</h2>
+    <p>Mensagens de alunos e ex-alunos sobre as aulas e os cursos.</p>
+  </header>
+  <div class="trilho" id="trilho" tabindex="0" aria-label="Depoimentos de alunos"></div>
+  <div class="trilho-ctrl">
+    <button type="button" data-rolar="-1" aria-label="Depoimento anterior">←</button>
+    <button type="button" data-rolar="1" aria-label="Próximo depoimento">→</button>
   </div>
 </section>
 
-<section class="bloco gelo" id="alunos">
-  <h2>O que falam nossos alunos</h2>
-  <p class="intro">Mensagens de alunos e ex-alunos sobre as aulas e os cursos do Professor Georg Barros.</p>
-  <div class="carrossel" id="carrossel" tabindex="0" aria-label="Depoimentos de alunos"></div>
-  <div class="carrossel-controles">
-    <button data-rolar="-1" aria-label="Depoimento anterior"><span data-icon="esquerda"></span></button>
-    <button data-rolar="1" aria-label="Próximo depoimento"><span data-icon="direita"></span></button>
-  </div>
-</section>
-
-<section class="oferta oferta-dupla" id="oferta">
-  <div class="oferta-topo">
-    <h2>Escolha o curso ideal para o seu momento</h2>
-    <p>Você compra agora na pré-venda e recebe o acesso na data de lançamento de cada curso.</p>
-    <div class="relogio escuro" data-relogio data-estado="ativa"></div>
-  </div>
-  <div class="oferta-cursos">
-    <article class="recibo">
-      <p class="selo-lanc">Pré-venda · lançamento em 10/01/2027</p>
-      <h3>Especialista em MEI</h3>
-      <p>Para atender o Microempreendedor Individual com mais segurança e organização.</p>
-      <p data-estado="ativa">De <s data-preco="mei-cheio">R$ 200</s> por</p>
-      <p data-estado="expirada" hidden>Preço do curso</p>
-      <p class="preco" data-preco="mei-atual">R$ 99,90</p>
-      <p>à vista, ou em até 3x</p>
-      <ul class="lista-recibo">
-        <li><span data-icon="check"></span> 30h de aulas gravadas</li>
-        <li><span data-icon="check"></span> 1 ano de acesso</li>
-        <li><span data-icon="check"></span> Certificado e materiais complementares</li>
-        <li><span data-icon="check"></span> 7 dias de garantia</li>
-        <li><span data-icon="presente"></span> Bônus: IA para auxiliar na assessoria mensal do MEI</li>
-        <li><span data-icon="presente"></span> Bônus: planilha de controle de faturamento do MEI</li>
-      </ul>
-      <button class="botao grande" data-comprar="mei"><span data-icon="carrinho"></span> Quero ser Especialista em MEI</button>
-    </article>
-    <article class="recibo destaque">
-      <p class="selo-lanc">Pré-venda · lançamento em 20/01/2027</p>
-      <h3>Simples Nacional: Teoria e Prática</h3>
-      <p>Para entender e aplicar o Simples Nacional com visão prática e utilidade imediata.</p>
-      <p data-estado="ativa">De <s data-preco="simples-cheio">R$ 400</s> por</p>
-      <p data-estado="expirada" hidden>Preço do curso</p>
-      <p class="preco" data-preco="simples-atual">R$ 199,90</p>
-      <p>à vista, ou em até 5x</p>
-      <ul class="lista-recibo">
-        <li><span data-icon="check"></span> 40h de aulas gravadas</li>
-        <li><span data-icon="check"></span> 1 ano de acesso</li>
-        <li><span data-icon="check"></span> Certificado e materiais complementares</li>
-        <li><span data-icon="check"></span> 7 dias de garantia</li>
-        <li><span data-icon="presente"></span> Bônus: IA para solucionar dúvidas do Simples Nacional</li>
-        <li><span data-icon="presente"></span> Bônus: planilha de controle do Fator R</li>
-      </ul>
-      <button class="botao grande" data-comprar="simples"><span data-icon="carrinho"></span> Quero dominar o Simples Nacional</button>
-    </article>
-  </div>
-  <p class="nota nota-oferta"><span data-icon="cadeado"></span> Página de demonstração: nenhuma cobrança é feita.</p>
-</section>
-
-<section class="bloco duvidas" id="duvidas">
-  <div class="duvidas-texto">
-  <h2>Tire suas dúvidas antes de garantir a pré-venda</h2>
+<section class="duvidas" id="duvidas">
+  <header class="sec-cab" data-r><h2>Dúvidas antes de comprar</h2></header>
   <div class="faq">
-    <details><summary>Vou aprender apenas teoria ou terei aplicação prática?</summary><p>Os cursos levam a teoria para a prática contábil, com rotinas reais, estudos de caso e demonstração de ferramentas e portais usados no dia a dia profissional.</p></details>
-    <details><summary>Preciso ter conhecimento prévio para acompanhar?</summary><p>O conteúdo foi estruturado para estudantes, recém-formados e profissionais que desejam atualização. A linguagem é simples, direta e acolhedora.</p></details>
-    <details><summary>Os cursos oferecem certificado?</summary><p>Sim. Os dois cursos incluem certificado de conclusão.</p></details>
-    <details><summary>O conteúdo está atualizado com a legislação vigente?</summary><p>Sim. Um dos diferenciais dos cursos é o cuidado com a atualização do conteúdo e com a aplicação prática da legislação.</p></details>
-    <details><summary>Como funciona a pré-venda?</summary><p>Você garante sua vaga com valor promocional e recebe o acesso na data de lançamento: 10/01/2027 para Especialista em MEI e 20/01/2027 para Simples Nacional: Teoria e Prática.</p></details>
-    <details><summary>Terei acesso por quanto tempo?</summary><p>Cada curso dá direito a 1 ano de acesso às aulas gravadas, para estudar com liberdade e no seu próprio ritmo.</p></details>
-    <details><summary>Existe garantia?</summary><p>Sim. Você conta com 7 dias de garantia de reembolso, observando os direitos legais do consumidor.</p></details>
-    <details><summary>Como funciona o prazo do desconto desta página?</summary><p>O desconto vale até as 23h59 do dia seguinte à sua primeira visita. O prazo é ligado ao seu endereço IP e não recomeça quando a página é recarregada.</p></details>
+    <details data-r><summary>Vou aprender apenas teoria ou terei aplicação prática?</summary><p>Os cursos levam a teoria para a prática contábil, com rotinas reais, estudos de caso e demonstração de ferramentas e portais usados no dia a dia profissional.</p></details>
+    <details data-r><summary>Preciso ter conhecimento prévio para acompanhar?</summary><p>O conteúdo foi estruturado para estudantes, recém-formados e profissionais que desejam atualização. A linguagem é simples, direta e acolhedora.</p></details>
+    <details data-r><summary>Os cursos oferecem certificado?</summary><p>Sim. Os dois cursos incluem certificado de conclusão.</p></details>
+    <details data-r><summary>O conteúdo está atualizado com a legislação vigente?</summary><p>Sim. Um dos diferenciais dos cursos é o cuidado com a atualização do conteúdo e com a aplicação prática da legislação.</p></details>
+    <details data-r><summary>Como funciona a pré-venda?</summary><p>Você garante sua vaga com valor promocional e recebe o acesso na data de lançamento: 10/01/2027 para Especialista em MEI e 20/01/2027 para Simples Nacional.</p></details>
+    <details data-r><summary>Terei acesso por quanto tempo?</summary><p>Cada curso dá direito a 1 ano de acesso às aulas gravadas, para estudar no seu próprio ritmo.</p></details>
+    <details data-r><summary>Existe garantia?</summary><p>Sim. Você conta com 7 dias de garantia de reembolso, observando os direitos legais do consumidor.</p></details>
   </div>
-  </div>
-  <figure class="retrato">
-    <picture><source srcset="assets/prof-camisa.webp" type="image/webp"><img src="assets/prof-camisa.png" width="585" height="690" loading="lazy" alt="Professor Georg Barros de camisa branca, apoiado no encosto de uma cadeira"></picture>
-  </figure>
 </section>
 
-<section class="fim" id="fim">
-  <div class="calculadora" data-estado="ativa" aria-hidden="true">
-    <b class="calc-selo">Promoção</b>
-    <div class="calc-visor">
-      <span id="calcConta">199,90 − 20 =</span>
-      <output id="calcTotal">R$ 179,90</output>
-    </div>
-    <div class="calc-teclas">
-      <i data-tecla="C">C</i><i data-tecla="( )">( )</i><i data-tecla="%">%</i><i data-tecla="÷" class="operador">÷</i><i data-tecla="7">7</i><i data-tecla="8">8</i><i data-tecla="9">9</i><i data-tecla="×" class="operador">×</i><i data-tecla="4">4</i><i data-tecla="5">5</i><i data-tecla="6">6</i><i data-tecla="−" class="operador">−</i><i data-tecla="1">1</i><i data-tecla="2">2</i><i data-tecla="3">3</i><i data-tecla="+" class="operador">+</i><i data-tecla="0">0</i><i data-tecla=",">,</i><i data-tecla="=" class="igual-tecla">=</i>
-    </div>
-  </div>
-  <div data-estado="ativa">
-    <h2>Última chamada: desconto a mais e bônus</h2>
-    <p>Quem escolhe agora paga <b data-preco="mei-final"></b> no MEI ou <b data-preco="simples-final"></b> no Simples Nacional, com acesso aos vídeos da comunidade no YouTube, até o fim do seu prazo.</p>
-    <div class="acoes">
-      <button class="botao marinho grande" data-promo-final="mei"><span data-icon="presente"></span> Quero o MEI com bônus</button>
-      <button class="botao marinho grande" data-promo-final="simples"><span data-icon="presente"></span> Quero o Simples com bônus</button>
-    </div>
-  </div>
-  <div data-estado="expirada" hidden>
-    <h2>Ainda dá para começar hoje</h2>
-    <div class="acoes">
-      <button class="botao marinho grande" data-comprar="mei">Especialista em MEI</button>
-      <button class="botao marinho grande" data-comprar="simples">Simples Nacional</button>
-    </div>
+<section class="final" id="oferta">
+  <h2 data-r>Teoria que vira prática e renda.</h2>
+  <p data-r>Escolha o seu curso e garanta o valor de pré-venda.</p>
+  <div class="final-acoes" data-r>
+    <a class="btn btn-navy grande" href="https://pay.cakto.com.br/g3f52ub_1391058" target="_blank" rel="noopener" data-mag>Especialista em MEI · R$ 99,90</a>
+    <a class="btn btn-navy grande" href="https://pay.cakto.com.br/4b28fa5_1391070" target="_blank" rel="noopener" data-mag>Simples Nacional · R$ 199,90</a>
   </div>
 </section>
 </main>
 
 <footer class="rodape">
   <img src="assets/logo-branca.png" width="263" height="72" loading="lazy" alt="Professor Georg Barros">
-  <p>Contabilidade na Prática: cursos Especialista em MEI e Simples Nacional. Página de demonstração.</p>
-  <p class="redes-rodape"><a href="https://www.instagram.com/profgeorgbarros/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@profgeorgbarros" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.profgeorgbarros.com/" target="_blank" rel="noopener">Site oficial</a></p>
-  <p>Professor Georg Barros, CRC-CE 021482/O4. Conteúdo educacional. Resultados dependem de cada aluno.</p>
-  <p>Para o prazo da oferta, usamos o seu endereço IP somente em formato embaralhado (hash).</p>
+  <p>Professor Georg Barros · CRC-CE 021482/O4</p>
+  <p><a href="https://www.instagram.com/profgeorgbarros/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@profgeorgbarros" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.profgeorgbarros.com/" target="_blank" rel="noopener">Site oficial</a></p>
+  <p class="peq">Proposta de design. Conteúdo e valores copiados do site oficial.</p>
 </footer>
 
-<div class="barra-movel" id="barraMovel">
-  <div><small data-estado="ativa">Pré-venda a partir de</small><b data-preco="mei-atual"></b></div>
-  <a class="botao pequeno" href="#oferta">Escolher curso</a>
-</div>
-
-<dialog id="modalVideo" class="modal modal-video" aria-labelledby="tituloVideo">
-  <button class="fechar" data-fechar aria-label="Fechar">×</button>
-  <h2 id="tituloVideo">Chamada dos cursos</h2>
-  <div class="tela" id="telaVideo"></div>
-  <div class="modal-rodape">
-    <p><span data-estado="ativa">Pré-venda termina em</span><span data-estado="expirada" hidden>O prazo do valor de pré-venda terminou</span></p>
-    <div class="relogio escuro" data-relogio></div>
-    <button class="botao" data-comprar="">Ver os cursos</button>
-  </div>
-</dialog>
-
-<dialog id="modalFunil" class="modal" aria-labelledby="tituloFunil">
-  <button class="fechar" data-fechar aria-label="Fechar">×</button>
-  <div id="funil"></div>
-</dialog>
-
-<dialog id="modalFim" class="modal modal-fim" aria-labelledby="tituloModalFim">
-  <button class="fechar" data-fechar aria-label="Fechar">×</button>
-  <div class="fim-foto">
-    <picture><source srcset="assets/prof-notebook.webp" type="image/webp"><img src="assets/prof-notebook.png" width="598" height="772" loading="lazy" alt=""></picture>
-  </div>
-  <div class="fim-corpo">
-    <h2 id="tituloModalFim">Você chegou até aqui!</h2>
-    <p>Quem vai até o fim leva um desconto a mais e um bônus.</p>
-    <p class="de-por">MEI por <b data-preco="mei-final"></b> · Simples por <b data-preco="simples-final"></b></p>
-    <p class="bonus-yt"><span data-icon="presente"></span> Acesso aos vídeos da comunidade no YouTube</p>
-    <div class="relogio escuro" data-relogio></div>
-    <button class="botao grande" data-promo-final="mei">Quero o MEI com desconto e bônus</button>
-    <button class="botao grande vazado-escuro" data-promo-final="simples">Quero o Simples com desconto e bônus</button>
-    <button class="link-recusar" data-fechar>Agora não</button>
-  </div>
-</dialog>
-
-<noscript><p class="aviso-demo">Ative o JavaScript para usar as calculadoras e ver o prazo da oferta.</p></noscript>
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script src="efeitos.js"></script>
+<script src="premium.js"></script>
 </body>
 </html>

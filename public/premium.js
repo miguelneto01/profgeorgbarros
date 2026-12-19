@@ -75,7 +75,7 @@ const trilho = $('#trilho');
 DEP.forEach(([nome, n, w, h]) => {
   const f = document.createElement('figure');
   f.className = 'dep';
-  f.innerHTML = `<figcaption><img src="../assets/depoimentos/${n}.webp" width="46" height="46" loading="lazy" alt=""><span><span class="nm"></span><small>Aluno(a)</small></span></figcaption><img class="print" src="../assets/depoimentos/${n}.png" width="${w}" height="${h}" loading="lazy" draggable="false">`;
+  f.innerHTML = `<figcaption><img src="assets/depoimentos/${n}.webp" width="46" height="46" loading="lazy" alt=""><span><span class="nm"></span><small>Aluno(a)</small></span></figcaption><img class="print" src="assets/depoimentos/${n}.png" width="${w}" height="${h}" loading="lazy" draggable="false">`;
   $('.nm', f).textContent = nome;
   $('.print', f).alt = `Mensagem de WhatsApp enviada por ${nome} sobre os cursos do professor`;
   trilho.append(f);
