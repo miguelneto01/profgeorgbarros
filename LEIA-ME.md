@@ -16,8 +16,8 @@ Depois acesse http://localhost:3000
 - A logo recebida tem só 263x67. Peça o arquivo original em SVG ou PNG grande para ficar nítida.
 
 ## Publicação
-- Site: https://curso-auditor-fiscal-controladoria.vercel.app
-- Código: https://github.com/miguelneto01/curso-auditor-fiscal-controladoria (público)
+- Site: https://profgeorgbarros.vercel.app
+- Código: https://github.com/miguelneto01/profgeorgbarros (público)
 - Cada envio para o ramo main publica de novo na Vercel.
 - Endereços .vercel.app saem com noindex (vercel.json): o Google não os lista. Com domínio próprio a
   página passa a ser indexável. Troque então o endereço em index.html, robots.txt e sitemap.xml.
